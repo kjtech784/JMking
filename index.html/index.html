@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jerry Mimshach-King — CEO, Kingshire</title>
+  <meta name="description" content="Official profile site of Jerry Mimshach-King — Tech entrepreneur, real estate investor and philanthropist. Kingshire: Tech • Real Estate • Automobile." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#ffffff;
+      --accent:#c8102e; /* vivid red */
+      --accent-dark:#9b081f;
+      --muted:#6b6b6b;
+      --card:#f8f8f8;
+      --glass: rgba(255,255,255,0.7);
+      color-scheme: light;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;color:#111;background:var(--bg);-webkit-font-smoothing:antialiased}
+
+    /* --- 3D red designs background --- */
+    .bg-wrap{
+      position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+      background: linear-gradient(180deg, rgba(248,248,249,0.6) 0%, rgba(255,255,255,0.3) 60%);
+    }
+    /* floating 3d red blobs */
+    .shape{
+      position:absolute;width:520px;height:520px;border-radius:40% 60% 50% 50%;
+      transform-origin:center;filter:drop-shadow(0 30px 40px rgba(198,16,38,0.12));
+      background: radial-gradient(circle at 30% 30%, rgba(255,120,120,0.95), rgba(200,10,30,0.95) 45%, rgba(140,5,20,0.9) 75%);
+      will-change:transform,opacity;mix-blend-mode:screen;opacity:0.95;
+    }
+    .shape.s1{left:-16%;top:-10%;transform:rotate(12deg) translateZ(0);box-shadow:0 30px 80px rgba(200,10,30,0.15)}
+    .shape.s2{right:-14%;bottom:-6%;width:680px;height:680px;border-radius:45% 55% 60% 40%;transform:rotate(-20deg);opacity:0.9}
+    .shape.s3{left:20%;bottom:30%;width:380px;height:380px;border-radius:50% 40% 60% 50%;transform:rotate(6deg);opacity:0.85}
+
+    /* subtle 3d tilt animation */
+    @keyframes floaty {
+      0%{transform:translateY(0) rotate(0)}
+      50%{transform:translateY(-18px) rotate(3deg)}
+      100%{transform:translateY(0) rotate(0)}
+    }
+    .shape{animation:floaty 9s ease-in-out infinite}
+    .shape.s2{animation-duration:12s}
+    .shape.s3{animation-duration:11s}
+
+    /* page layout */
+    header{position:relative;z-index:5;background:transparent;padding:28px 36px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:16px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:18px;box-shadow:0 6px 18px rgba(200,10,30,0.16)}
+    nav a{margin-left:20px;color:#111;text-decoration:none;font-weight:600}
+    nav a.cta{background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px}
+
+    .container{max-width:1100px;margin:0 auto;padding:48px 20px;position:relative;z-index:5}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center;padding-top:24px}
+    .hero .eyebrow{display:inline-block;background:linear-gradient(90deg,#fff0 0%,#fff0);font-weight:700;color:var(--accent);padding:6px 10px;border-radius:999px;border:1px solid rgba(200,10,30,0.08)}
+    .hero h1{font-size:40px;line-height:1.03;margin:10px 0 18px}
+    .hero p.lead{color:var(--muted);font-size:18px;margin:0 0 20px}
+
+    .card-ceo{background:linear-gradient(180deg,rgba(255,255,255,0.9),var(--glass));border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(15,15,15,0.06);backdrop-filter:blur(6px)}
+    .ceo-photo{width:100%;height:360px;border-radius:12px;overflow:hidden;display:block;background:linear-gradient(180deg,rgba(0,0,0,0.04),rgba(0,0,0,0.02));}
+    .ceo-photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .ceo-meta{display:flex;gap:12px;align-items:center}
+    .ceo-meta h3{margin:0;font-size:20px}
+    .ceo-meta .role{font-size:13px;color:var(--muted)}
+
+    /* highlights */
+    .highlights{display:flex;gap:12px;margin-top:8px}
+    .pill{background:rgba(200,10,30,0.08);color:var(--accent-dark);padding:10px 12px;border-radius:999px;font-weight:700;font-size:13px}
+
+    /* sections */
+    section{padding:48px 0;border-top:1px solid rgba(20,20,20,0.02)}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:var(--card);padding:20px;border-radius:12px;box-shadow:0 6px 20px rgba(12,12,12,0.03)}
+
+    .cta-large{display:inline-block;margin-top:18px;padding:14px 20px;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent-dark));color:white;font-weight:700;text-decoration:none}
+
+    footer{padding:28px 0;color:var(--muted);font-size:14px}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .ceo-photo{height:300px}
+      .grid-3{grid-template-columns:1fr}
+      nav a{display:none}
+    }
+
+    /* subtle 3D card tilt on hover */
+    .card:hover{transform:translateY(-6px) scale(1.01);transition:transform .25s ease}
+
+    /* animated underline for headings */
+    h2{position:relative}
+    h2:after{content:"";position:absolute;left:0;bottom:-8px;height:4px;width:56px;background:linear-gradient(90deg,var(--accent),var(--accent-dark));border-radius:6px;transform:scaleX(.9);}
+
+    /* contact form */
+    form .row{display:flex;gap:12px}
+    form input, form textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(16,16,16,0.06);font-size:15px}
+    form button{margin-top:8px;padding:12px 16px;border-radius:10px;border:0;background:var(--accent);color:white;font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="bg-wrap" aria-hidden="true">
+    <div class="shape s1" ></div>
+    <div class="shape s2" ></div>
+    <div class="shape s3" ></div>
+  </div>
+
+  <header>
+    <div class="brand container" style="justify-content:space-between;align-items:center;">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div> <img src="img/logo.png" width="100" height="100" alt="Kingshire logo"></div>
+        <div>
+          <div style="font-weight:800">Kingshire</div>
+          <div style="font-size:12px;color:var(--muted)">Tech • Real Estate • Automobile</div>
+        </div>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#philanthropy">Philanthropy</a>
+        <a href="#contact" class="cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div>
+        <span class="eyebrow">Jerry Mimshach‑King</span>
+        <h1 id="hero-title">Renowned Nigerian Businessman, Philanthropist & Leadership Icon</h1>
+        <p class="lead">Jerry Mimshach‑King is the Founder & CEO of Kingshire — a multi‑sector group building technology products, transformative real estate developments, and premium automobile services across Nigeria and the region.</p>
+        <div style="display:flex;gap:12px;align-items:center">
+          <a class="cta-large" href="#work">Explore Kingshire</a>
+          <a style="align-self:center;text-decoration:none;color:var(--muted);font-weight:700" href="#philanthropy">View Philanthropy</a>
+        </div>
+
+        <div style="margin-top:22px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <div class="pill">CEO — Kingshire</div>
+          <div class="pill">Tech Investor</div>
+          <div class="pill">Philanthropist</div>
+        </div>
+      </div>
+
+      <aside class="card-ceo" aria-label="CEO card">
+        <div class="ceo-photo" role="img" aria-label="Photo of Jerry Mimshach-King celebrating a milestone">
+          <!-- Replace the src with a picture of the CEO's good moment -->
+          <img src="img/king.png" alt="Jerry Mimshach-King smiling at an awards event">
+        </div>
+        <div class="ceo-meta">
+          <div>
+            <h3>Jerry Mimshach‑King</h3>
+            <div class="role">Founder & CEO, Kingshire</div>
+          </div>
+        </div>
+        <div class="highlights" aria-hidden="true">
+          <div class="pill">8 Years Experience</div>
+          <div class="pill">100+ Jobs Created</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About King</h2>
+      <p>Jerry Mimshach‑King is a visionary leader known for combining sharp business strategy with a deep commitment to social impact. Over a decade, he has built businesses that bridge technology and traditional industries — always emphasizing sustainable growth, talent development and community uplift.</p>
+      <div style="display:flex;gap:18px;margin-top:18px;flex-wrap:wrap">
+        <div class="card" style="flex:1;min-width:260px">
+          <h3>Leadership</h3>
+          <p>King is frequently invited to lead boards, mentor startups and speak at industry fora across Africa on entrepreneurship and ethical leadership.</p>
+        </div>
+        <div class="card" style="flex:1;min-width:260px">
+          <h3>Companies</h3>
+          <p>Kingshire operates across three main pillars: Technology (product & SaaS), Real Estate (development & asset management), and Automobile (fleet, luxury auto services).</p>
+        </div>
+        <div class="card" style="flex:1;min-width:260px">
+          <h3>Recognition</h3>
+          <p>Recipient of business and community awards for job creation, innovation and charitable work. Known for hands‑on mentorship and investment in young founders.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Selected Work at Kingshire</h2>
+      <div class="grid-3" style="margin-top:18px">
+        <div class="card">
+          <h3>Kingshire International — Tech</h3>
+          <p>Building industry software to streamline property management and automobile logistics. Focused on local problems with scalable solutions.</p>
+        </div>
+        <div class="card">
+          <h3>Kingshire Properties Ltd. — Real Estate</h3>
+          <p>Urban regeneration projects and residential developments designed for long‑term community value and strong returns.</p>
+        </div>
+        <div class="card">
+          <h3>Kingshire Luxury — Automobile</h3>
+          <p>Premium fleet management and automotive services that combine tech telematics with world‑class service standards.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="philanthropy" aria-labelledby="phil-title">
+      <h2 id="phil-title">Philanthropy & Impact</h2>
+      <p>Jerry is deeply involved in mentoring young entrepreneurs, funding education scholarships, and supporting community infrastructure projects. Kingshire runs regular skills programs to prepare youth for jobs in tech and construction.</p>
+      <div style="display:flex;gap:14px;margin-top:14px;flex-wrap:wrap">
+        <div class="card" style="min-width:240px;flex:1">
+          <h3>Scholarships</h3>
+          <p>Annual scholarships for STEM students from under‑represented communities.</p>
+        </div>
+        <div class="card" style="min-width:240px;flex:1">
+          <h3>Community Builds</h3>
+          <p>Partnering with local governments to build community centers and essential facilities.</p>
+        </div>
+        <div class="card" style="min-width:240px;flex:1">
+          <h3>Incubator</h3>
+          <p>Startup incubator for tech founders with seed funding, mentorship, and workspace.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact & Speaking</h2>
+      <p>If you'd like to contact Jerry for speaking, partnerships, or press — please use the form below or email <strong>jerrisonking@gmail.com</strong>.</p>
+      <div style="display:grid;grid-template-columns:1fr 340px;gap:18px;margin-top:12px;align-items:start">
+        <div class="card">
+          <form onsubmit="handleForm(event)">
+            <label>
+              Name
+              <input type="text" id="name" required placeholder="Your name">
+            </label>
+            <div style="height:8px"></div>
+            <label>
+              Email
+              <input type="email" id="email" required placeholder="you@example.com">
+            </label>
+            <div style="height:8px"></div>
+            <label>
+              Message
+              <textarea id="message" rows="5" placeholder="Tell us about your enquiry..."></textarea>
+            </label>
+            <button type="submit">Send message</button>
+          </form>
+        </div>
+
+        <aside class="card">
+          <h4>Office</h4>
+          <p>Kingshire Headquarters<br> 7/9 Omolade Okoya Thomas Street, Victoria IslandLagos.</p>
+          <p style="margin-top:8px">Phone: +234 8135884011<br>Email: info@kingshire.com</p>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>© <strong>Kingshire</strong> — Jerry Mimshach‑King. All rights reserved.</div>
+        <div style="color:var(--muted)">Built with purpose. Designed for impact.</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          const el = document.querySelector(href);
+          if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      })
+    })
+
+    function handleForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      if(!name||!email){alert('Please provide name and email.');return}
+      alert('Thanks, '+name+"! Your message has been received (demo).\nReplace the form handler with a server endpoint to process messages.");
+      e.target.reset();
+    }
+  </script>
+</body>
